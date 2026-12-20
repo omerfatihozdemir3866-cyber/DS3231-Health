@@ -1,18 +1,25 @@
 # DS3231Health
 
-[English](README.md) Â· [Ãœretici belgesi](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) Â· [Ã–rnek kod](examples/QuickStart/QuickStart.ino)
+[English](README.md) · [Üretici belgesi](https://www.analog.com/media/en/technical-documentation/data-sheets/DS3231.pdf) · [Örnek kod](examples/QuickStart/QuickStart.ino)
 
-Ã‡ip sÄ±caklÄ±ÄŸÄ±nÄ±, yaÅŸlanma ayarÄ±nÄ±, osilatÃ¶r durma ve alarm bayraklarÄ±nÄ± okur. Alarm bayraklarÄ±nÄ± silmez. SÄ±caklÄ±k oda Ã¶lÃ§Ã¼mÃ¼ iÃ§in kullanÄ±lmamalÄ±dÄ±r. BaÅŸarÄ±lÄ± Ã¶rneklerin en dÃ¼ÅŸÃ¼k ve en yÃ¼ksek deÄŸerlerini bellekte tutar.
+Çip sıcaklığını, yaşlanma ayarını, osilatör durma ve alarm bayraklarını okur. Alarm bayraklarını silmez. Sıcaklık oda ölçümü için kullanılmamalıdır. Başarılı örneklerin en düşük ve en yüksek değerlerini bellekte tutar.
 
-**Deneysel 0.2.0.** YazmaÃ§lar yazÄ±lÄ±mla taklit edildi. Fiziksel DS3231 testi henÃ¼z yapÄ±lmadÄ±.
+**Deneysel 0.3.0.** Yazmaçlar yazılımla taklit edildi. Fiziksel DS3231 testi henüz yapılmadı.
 
-## Kurulum ve kullanÄ±m
+## Telefonla Wi-Fi kurulumu
 
-1. Arduino IDE'de ESP32 kart paketinin 3.x sÃ¼rÃ¼mÃ¼nÃ¼ kullan. [ZIP dosyasÄ±nÄ±](https://github.com/omerfatihozdemir3866-cyber/DS3231-Health/archive/refs/tags/v0.2.0.zip) indir ve Taslak â†’ KÃ¼tÃ¼phane Ekle â†’ .ZIP KÃ¼tÃ¼phanesi Ekle adÄ±mlarÄ±nÄ± izle.
-2. DS3231 modelini kart Ã¼zerindeki iÅŸaretten doÄŸrula. Tek baÅŸÄ±na 0x68 adresi yeterli deÄŸildir. SDA, SCL, ortak GND, gÃ¼Ã§ ve sinyal seviyelerini modÃ¼lÃ¼n belgesine gÃ¶re kontrol et. ESP32 sinyal uÃ§larÄ±na doÄŸrudan 5 V baÄŸlama.
-3. QuickStart Ã¶rneÄŸini aÃ§. Seri monitÃ¶rde 115200 baud seÃ§. DÃ¶nÃ¼ÅŸ deÄŸerlerini kontrol et.
+1. Yalnızca [PhoneSetup örneği](examples/PhoneSetup/PhoneSetup.ino) için Arduino Kütüphane Yöneticisi'nden **WiFiManager** (tzapu, 2.0.17) kur. Yüklemeden önce modülü ve pinleri doğrula. Bu örnek NTP yanıtından sonra RTC'ye UTC yazar.
+2. Seri monitörü 115200 baud ile aç ve kartı yeniden başlat. Kayıtlı ağa bağlanamazsa seri monitördeki `RTC-Setup-…` ağına telefonla katıl. Aynı ekranda yazan geçici anahtarı kullan. Telefon internet olmadığı için uyarırsa bağlı kal.
+3. Sayfa açılmazsa [192.168.4.1](http://192.168.4.1/) adresini aç. **Configure WiFi** seçeneğinden 2,4 GHz ağını seç ve şifreni kaydet. Bilgiler ESP32'de saklanır. Ev ağının şifresi kaynak koduna yazılmaz.
+4. Kurulum süresi 180 saniyedir. Gerekirse kartı yeniden başlat. Geçerli RTC saati portal açıkken ve internet yokken okunur. Seri çıktıyı paylaşma. Telefonla kurulum henüz fiziksel kart üzerinde denenmedi.
 
-## Otomatik saat eşitleme (0.2.0)
+## Kurulum ve kullanım
+
+1. Arduino IDE'de ESP32 kart paketinin 3.x sürümünü kullan. [ZIP dosyasını](https://github.com/omerfatihozdemir3866-cyber/DS3231-Health/archive/refs/tags/v0.3.0.zip) indir ve Taslak → Kütüphane Ekle → .ZIP Kütüphanesi Ekle adımlarını izle.
+2. DS3231 modelini kart üzerindeki işaretten doğrula. Tek başına 0x68 adresi yeterli değildir. SDA, SCL, ortak GND, güç ve sinyal seviyelerini modülün belgesine göre kontrol et. ESP32 sinyal uçlarına doğrudan 5 V bağlama.
+3. QuickStart örneğini aç. Seri monitörde 115200 baud seç. Dönüş değerlerini kontrol et.
+
+## Otomatik saat eşitleme (0.3.0)
 
 [AutoSync örneği](examples/AutoSync/AutoSync.ino) tek başına çalışır. QuickStart eski davranışını korur. Wi-Fi ayarlarını yalnızca kendi kopyana gir. Boş bırakırsan sadece RTC kullanılır. Kartın saatini değiştirmeden önce modül modelini doğrula.
 
