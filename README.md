@@ -4,7 +4,7 @@
 
 Read DS3231 temperature, alarm flags, oscillator status and aging offset without changing the clock. Inspect a read-only status snapshot and track temperature extrema on ESP32.
 
-**Experimental 0.3.2.** Register simulation only. Physical verification on DS3231 hardware is pending.
+**Experimental 0.3.3.** Register simulation only. Physical verification on DS3231 hardware is pending.
 
 **Local time.** The RTC stores UTC. Examples that print the time show local time with UTC beside it: `2026-12-20 18:00:00 (UTC 2026-12-20 15:00:00)`. Set `UTC_OFFSET_MINUTES` at the top of the sketch. The default is 180 (Türkiye, UTC+3). Use 0 for UTC. Daylight saving changes are not automatic.
 
@@ -18,7 +18,7 @@ Read DS3231 temperature, alarm flags, oscillator status and aging offset without
 
 ## Quick start
 
-Install [the tagged ZIP](https://github.com/omerfatihozdemir3866-cyber/DS3231-Health/archive/refs/tags/v0.3.2.zip) using Arduino IDE → Sketch → Include Library → Add .ZIP Library. Select an ESP32 board with Arduino-ESP32 3.x. Open [QuickStart](examples/QuickStart/QuickStart.ino) and set the serial monitor to 115200 baud.
+Install [the tagged ZIP](https://github.com/omerfatihozdemir3866-cyber/DS3231-Health/archive/refs/tags/v0.3.3.zip) using Arduino IDE → Sketch → Include Library → Add .ZIP Library. Select an ESP32 board with Arduino-ESP32 3.x. Open [QuickStart](examples/QuickStart/QuickStart.ino) and set the serial monitor to 115200 baud.
 
 Use the board's SDA and SCL pins, a common ground and 3.3 V compatible signals. Verify power and pull-ups against the board schematic. Address 0x68 does not establish the identity of the chip. Check the part number before use. Call `Wire.begin()` first. Pass another initialized TwoWire instance to the constructor to use a separate bus.
 
@@ -26,7 +26,7 @@ Use the board's SDA and SCL pins, a common ground and 3.3 V compatible signals. 
 
 Call `sample(snapshot)` to read registers 0x0F–0x12. The oscillator-stop flag means time may be invalid. This code never clears flags or writes the aging register. Temperature is measured on the chip in 0.25 °C increments, generally refreshed every 64 seconds. This is not an ambient thermometer. Values outside −40 to +85 °C are rejected. `range(low, high)` returns false until the first successful sample or after `resetRange()`.
 
-## Automatic timekeeping (0.3.2)
+## Automatic timekeeping (0.3.3)
 
 [AutoSync](examples/AutoSync/AutoSync.ino) works without another RTC library. QuickStart retains its original behavior. Set Wi-Fi credentials in your local copy only, or leave the SSID empty for RTC-only use. Check the chip before enabling writes.
 
